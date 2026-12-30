@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#14463a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nos points">
+<title>Nos points</title>
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2314463a'/><text x='50' y='70' font-size='56' text-anchor='middle'>🎲</text></svg>">
+<style>
+:root{
+  color-scheme:light dark;
+  --tapis:#14463a; --sur-tapis:#f3f7f2;
+  --fond:#eef2ec; --carte:#ffffff; --texte:#17231e; --doux:#5a6a62; --trait:#d5ddd4;
+  --action:#1c6350; --sur-action:#ffffff; --or:#f6d874; --sur-or:#3c2e00; --danger:#b3322a;
+}
+@media (prefers-color-scheme:dark){:root{
+  --tapis:#0f342b; --fond:#101814; --carte:#1a2520; --texte:#e9f0eb; --doux:#9fb0a7; --trait:#314039;
+  --action:#7fd0b4; --sur-action:#06251c; --or:#e3c35a; --sur-or:#2c2200; --danger:#ff9187;
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.45 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100dvh}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+header{background:var(--tapis);color:var(--sur-tapis);padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+.barre{max-width:760px;margin:auto;display:flex;align-items:center;gap:8px;min-height:44px}
+.barre h1{font-size:1.25rem;margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barre button{background:none;border:1px solid #ffffff55;border-radius:10px;min-height:44px;padding:0 14px;color:inherit}
+#etat{max-width:760px;margin:auto;font-size:.85rem}
+main{max-width:760px;margin:auto;padding:16px 16px calc(100px + env(safe-area-inset-bottom))}
+nav{position:fixed;inset:auto 0 0;background:var(--carte);border-top:1px solid var(--trait);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;max-width:190px;min-height:60px;border:0;background:none;color:var(--doux);font-size:.85rem;border-top:3px solid transparent}
+nav button[aria-current=page]{color:var(--action);font-weight:700;border-top-color:var(--action)}
+h2{font-size:1.05rem;margin:28px 0 10px}
+h2:first-child{margin-top:4px}
+p{margin:8px 0}
+.doux{color:var(--doux);font-size:.9rem}
+.btn{min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--trait);background:var(--carte);font-weight:600}
+.btn.fort{background:var(--action);color:var(--sur-action);border-color:transparent}
+.btn.danger{color:var(--danger)}
+.btn.large{width:100%}
+.rangee{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.liste{list-style:none;margin:0;padding:0;background:var(--carte);border-radius:14px;overflow:hidden}
+.liste>li{display:flex;align-items:center;border-top:1px solid var(--trait)}
+.liste>li:first-child{border:0}
+.ligne{flex:1;min-width:0;display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;padding:12px 14px;min-height:60px}
+.ligne .emo{font-size:1.6rem;width:34px;text-align:center;flex:none}
+.ligne .txt{flex:1;min-width:0;overflow-wrap:anywhere}
+.ligne small{display:block;color:var(--doux)}
+.mini{border:0;background:none;min-width:48px;min-height:48px;color:var(--action);font-weight:600;padding:0 14px}
+.mini.danger{color:var(--danger)}
+.defile{overflow-x:auto;background:var(--carte);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:10px 8px;text-align:center;border-top:1px solid var(--trait);min-width:72px}
+thead th{border-top:0;max-width:110px;overflow-wrap:anywhere;vertical-align:bottom}
+table.score th:first-child{position:sticky;left:0;background:var(--carte);z-index:1;text-align:left;min-width:92px;max-width:130px;padding:0}
+table.score th:first-child>span{padding:10px 12px;display:block}
+.total td,.total th{font-size:1.35rem;font-weight:800}
+.total th{font-size:1rem}
+td.tete{background:var(--or);color:var(--sur-or)}
+td small{display:block;color:var(--doux);font-size:.75rem}
+.edit{width:100%;text-align:left;background:none;border:0;min-height:48px;padding:6px 12px;color:var(--action);font-weight:600;overflow-wrap:anywhere}
+.classement th,.classement td{min-width:0;padding:12px 6px}
+.classement thead th{font-size:.85rem;overflow-wrap:normal}
+.classement th:first-child,.classement td:first-child{text-align:left;padding-left:14px}
+.resultat{background:var(--or);color:var(--sur-or);border-radius:14px;padding:14px 16px;font-weight:700;font-size:1.15rem;margin-bottom:14px}
+label.champ{display:block;margin:14px 0;font-weight:600}
+label.champ input,label.champ select{display:block;width:100%;margin-top:6px}
+input:not([type=checkbox]),select{min-height:48px;padding:0 12px;border:1px solid var(--doux);border-radius:10px;background:var(--fond);font-weight:400;min-width:0}
+.choix{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.puce{min-height:44px;min-width:44px;padding:0 12px;border-radius:10px;border:1px solid var(--trait);background:var(--fond);font-weight:600}
+.puce[aria-pressed=true]{background:var(--action);color:var(--sur-action);border-color:transparent}
+dialog{border:0;padding:0;background:var(--carte);color:var(--texte);width:min(560px,100%);max-width:100%;max-height:92dvh;border-radius:18px 18px 0 0;margin:auto auto 0;overflow:auto}
+dialog::backdrop{background:#04100ca8}
+dialog form{padding:20px 18px 0}
+dialog h2{font-size:1.25rem;margin:0 0 6px}
+.pied{position:sticky;bottom:0;background:var(--carte);display:flex;gap:10px;padding:14px 0 calc(16px + env(safe-area-inset-bottom));margin-top:10px}
+.pied .btn{flex:1}
+@media(min-width:620px){dialog{border-radius:18px;margin:auto}}
+.pt{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--trait)}
+.pt span{flex:1;font-weight:600;overflow-wrap:anywhere;min-width:0}
+.pt input{width:110px;text-align:center;font-size:1.2rem;font-weight:700}
+.sk{border-top:1px solid var(--trait);padding:12px 0}
+.sk b{font-size:1.1rem}
+.sk .choix{margin:4px 0 10px}
+.erreur{color:var(--danger);font-weight:600}
+.vide{background:var(--carte);border-radius:14px;padding:20px 16px}
+</style>
+</head>
+<body>
+<header><div class="barre"><button id="retour" data-a="retour" hidden>Retour</button><h1 id="titre">Nos points</h1><button id="inviter" data-a="reglages">Partager</button></div><div id="etat" role="status"></div></header>
+<main id="vue"></main>
+<nav id="nav" aria-label="Menu"></nav>
+<dialog id="dlg"></dialog>
+<dialog id="dlg2"></dialog>
+
+<script>
+"use strict";
+/* ---------- Jeux pré-enregistrés ----------
+   type  : "manches" (un score par manche), "skull" (mises et plis), "cats" (une ligne par catégorie)
+   sens  : "haut" = le plus de points gagne, "bas" = le moins de points gagne
+   cible : la partie s'arrête quand un joueur atteint ce total ; manches : nombre de manches prévu */
+const JEUX = {
+  skull:{nom:"Skull King",emoji:"🏴‍☠️",type:"skull",sens:"haut",manches:10,
+    aide:"Mise réussie : 20 points par pli, plus les bonus. Mise ratée : −10 par pli d'écart. Mise zéro : ±10 × le numéro de la manche. Bonus : 14 de couleur +10, 14 noir +20, sirène prise par un pirate +20, pirate pris par le Skull King +30, Skull King pris par une sirène +40."},
+  flip7:{nom:"Flip 7",emoji:"7️⃣",type:"manches",sens:"haut",cible:200,
+    aide:"Additionne tes cartes numéro, double si tu as le ×2, ajoute tes cartes bonus, puis +15 si tu as 7 numéros différents. Si tu as sauté : 0."},
+  rami:{nom:"Rami",emoji:"🃏",type:"manches",sens:"bas",cible:500,
+    aide:"Note les points restants en main. Celui qui a posé toutes ses cartes marque 0. Le plus petit total gagne."}
+};
+
+/* ---------- Outils ---------- */
+const $=s=>document.querySelector(s);
+const h=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const id=(n=10)=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>"abcdefghijkmnpqrstuvwxyz23456789"[x%32]).join("");
+const clone=o=>JSON.parse(JSON.stringify(o));
+const lire=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const garder=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const entier=s=>{s=String(s).trim().replace("−","-");return /^-?\d{1,6}$/.test(s)?+s:null};
+const signe=n=>n<0?"−"+(-n):String(n);
+const jour=t=>new Date(t).toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"});
+function placer(o,chemin,v){
+  const c=chemin.split("/").filter(Boolean);
+  if(!c.length)return v??{};
+  let x=o;
+  for(const k of c.slice(0,-1)){if(typeof x[k]!=="object"||!x[k])x[k]={};x=x[k]}
+  if(v===null||v===undefined)delete x[c.at(-1)];else x[c.at(-1)]=v;
+  return o;
+}
+
+/* ---------- Données partagées ----------
+   cfg = {db, g} : adresse de la base et code secret du groupe ; {local:true} : essai sur l'appareil.
+   Chaque écriture passe par une file gardée sur le téléphone, renvoyée dès que le réseau revient. */
+const BASE_OK=/^(https:\/\/[a-z0-9-]+(\.[a-z0-9-]+)?\.(firebaseio\.com|firebasedatabase\.app)|http:\/\/(localhost|127\.0\.0\.1):\d+)$/;
+let cfg=null, serveur={}, file=[], D={}, flux=null, enLigne=false, refus=false, envoi=false, minuteur=0, recus=[];
+const cle=()=>cfg.local?"cpj.local":"cpj."+cfg.g;
+const adresse=()=>`${cfg.db}/groupes/${cfg.g}.json`;
+
+function lireLien(t){
+  const p=new URLSearchParams(t.split("#")[1]||""), db=p.get("db"), g=p.get("g");
+  return db&&BASE_OK.test(db)&&/^[a-z0-9]{20,40}$/.test(g||"")?{db,g}:null;
+}
+const lien=()=>location.href.split("#")[0]+"#"+new URLSearchParams({db:cfg.db,g:cfg.g});
+function recalculer(){
+  D=clone(serveur);
+  for(const m of file)for(const k in m)placer(D,k,clone(m[k]));
+  for(const k of ["joueurs","jeux","parties"])D[k]??={};
+  dessiner();
+}
+function sauverLocal(){garder(cle(),{serveur,file})}
+function ecrire(maj){
+  if(cfg.local){for(const k in maj)placer(serveur,k,clone(maj[k]))}
+  else file.push(clone(maj));
+  sauverLocal();recalculer();envoyer();
+}
+async function envoyer(){
+  if(envoi||!cfg||cfg.local||!file.length)return;
+  envoi=true;
+  try{
+    while(file.length){
+      recus=[];
+      const r=await fetch(adresse(),{method:"PATCH",body:JSON.stringify(file[0])});
+      if(!r.ok){refus=r.status<500;throw 0}
+      refus=false;
+      const m=file.shift();
+      // Si le flux a déjà donné une valeur pour ce chemin, elle est au moins aussi récente que la nôtre.
+      for(const k in m)if(!recus.some(c=>(c+"/").startsWith(k+"/")||(k+"/").startsWith(c+"/")||!c))placer(serveur,k,m[k]);
+      sauverLocal();
+    }
+  }catch{clearTimeout(minuteur);minuteur=setTimeout(envoyer,5000)}
+  envoi=false;afficherEtat();
+}
+function connecter(){
+  if(!cfg||cfg.local)return;
+  flux?.close();
+  const f=flux=new EventSource(adresse());
+  const recu=fusion=>e=>{
+    if(f!==flux)return;
+    const {path,data}=JSON.parse(e.data);
+    const net=c=>c.split("/").filter(Boolean).join("/");
+    recus.push(...(fusion?Object.keys(data).map(k=>net(path+"/"+k)):[net(path)]));
+    if(fusion){for(const k in data)serveur=placer(serveur,path+"/"+k,data[k])}
+    else serveur=placer(serveur,path,data);
+    enLigne=true;refus=false;sauverLocal();recalculer();envoyer();
+  };
+  f.addEventListener("put",recu(false));
+  f.addEventListener("patch",recu(true));
+  f.onerror=()=>{
+    if(f!==flux)return;
+    enLigne=false;afficherEtat();
+    if(f.readyState===2)setTimeout(()=>{if(f===flux)connecter()},5000);
+  };
+}
+function afficherEtat(){
+  $("#etat").textContent=!cfg?"":cfg.local?"Mode essai : les points restent sur cet appareil.":
+    refus?"La base refuse l'accès. Vérifie les règles Firebase (étape 1 du guide).":
+    !enLigne?"Hors connexion. "+(file.length?"Tes saisies partiront au retour du réseau.":"Reconnexion en cours…"):"";
+}
+function ouvrir(c){
+  cfg=c;garder("cpj.cfg",c);
+  const s=lire(cle(),{});serveur=s.serveur||{};file=s.file||[];
+  history.replaceState({v:"parties"},"",cfg.local?location.href.split("#")[0]:lien());
+  vue={v:"parties"};enLigne=false;refus=false;
+  recalculer();connecter();envoyer();
+}
+addEventListener("online",()=>{connecter();envoyer()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&cfg){connecter();envoyer()}});
+
+/* ---------- Calcul des points ---------- */
+const ordre=p=>Object.values(p.ordre||{}).filter(Boolean);
+const cellule=(p,n,j)=>p.manches?.["m"+n]?.[j]||{};
+const derniere=p=>Math.max(0,...Object.keys(p.manches||{}).map(k=>+k.slice(1)));
+const rempli=(p,c)=>p.jeu.type==="skull"?c.m!=null&&c.p!=null:c.s!=null;
+function points(p,n,c){
+  if(!rempli(p,c))return null;
+  if(p.jeu.type!=="skull")return c.s;
+  if(c.m!==c.p)return c.m===0?-10*n:-10*Math.abs(c.m-c.p);
+  return (c.m===0?10*n:20*c.m)+(c.b||0);
+}
+const complete=(p,n)=>ordre(p).length>0&&ordre(p).every(j=>rempli(p,cellule(p,n,j)));
+function bilan(p){
+  const js=ordre(p), d=derniere(p), g=p.jeu, total={};
+  for(const j of js){total[j]=0;for(let n=1;n<=d;n++)total[j]+=points(p,n,cellule(p,n,j))??0}
+  const v=Object.values(total), joue=js.some(j=>{for(let n=1;n<=d;n++)if(rempli(p,cellule(p,n,j)))return true});
+  const top=g.sens==="bas"?Math.min(...v):Math.max(...v);
+  const tete=joue?js.filter(j=>total[j]===top):[];
+  let fini=!!p.fini;
+  if(!fini&&d){
+    if(g.type==="cats")fini=(g.cats||[]).every((_,i)=>complete(p,i+1));
+    else if(complete(p,d))fini=(g.manches&&d>=g.manches)||(g.cible!=null&&v.some(x=>x>=g.cible)&&tete.length===1);
+  }
+  return {total,tete,fini:!!fini,derniere:d};
+}
+const nomJ=j=>D.joueurs[j]?.nom||"Joueur supprimé";
+const noms=l=>l.map(nomJ).join(", ").replace(/, ([^,]*)$/," et $1");
+const actifs=()=>Object.entries(D.joueurs).filter(([,j])=>!j.retire).sort((a,b)=>a[1].nom.localeCompare(b[1].nom,"fr"));
+const tousJeux=()=>({...JEUX,...D.jeux});
+const regle=g=>[g.sens==="bas"?"Le moins de points gagne":"Le plus de points gagne",
+  g.type==="cats"?(g.cats||[]).length+" catégories":"",g.manches?g.manches+" manches":"",g.cible!=null?"fin à "+g.cible:""].filter(Boolean).join(", ");
+
+/* ---------- Écrans ---------- */
+let vue={v:"parties"}, filtre="";
+const ONGLETS={parties:"Parties",classement:"Classement",joueurs:"Joueurs",jeux:"Jeux"};
+function aller(v){vue=v;history.pushState(v,"");dessiner();scrollTo(0,0)}
+addEventListener("popstate",e=>{if(e.state?.v){vue=e.state;$("#dlg").close();dessiner()}});
+addEventListener("hashchange",()=>{const c=lireLien(location.href);if(c&&(c.g!==cfg?.g||c.db!==cfg?.db))ouvrir(c)});
+
+function dessiner(){
+  const accueil=!cfg, partie=vue.v==="partie"&&D.parties?.[vue.p];
+  if(vue.v==="partie"&&!partie)vue={v:"parties"};
+  $("#nav").hidden=accueil;$("#inviter").hidden=accueil;$("#retour").hidden=accueil||!partie;
+  $("#titre").textContent=accueil?"Nos points":partie?partie.jeu.emoji+" "+partie.jeu.nom:ONGLETS[vue.v];
+  $("#nav").innerHTML=Object.entries(ONGLETS).map(([k,t])=>`<button data-a="onglet" data-v="${k}" ${k===vue.v||(partie&&k==="parties")?'aria-current="page"':""}>${t}</button>`).join("");
+  const x=$(".defile")?.scrollLeft||0;
+  $("#vue").innerHTML=accueil?vAccueil():partie?vPartie(vue.p,partie):{parties:vParties,classement:vClassement,joueurs:vJoueurs,jeux:vJeux}[vue.v]();
+  if($(".defile"))$(".defile").scrollLeft=x;
+  afficherEtat();
+}
+function vAccueil(){return `
+  <h2>Rejoindre mes amis</h2>
+  <p>Ouvre le lien d'invitation reçu, ou colle-le ici.</p>
+  <form data-f="rejoindre"><label class="champ">Lien d'invitation<input name="lien" autocomplete="off" required></label><p class="erreur" role="alert"></p><button class="btn fort">Rejoindre</button></form>
+  <h2>Créer le groupe</h2>
+  <p>À faire une seule fois, par une seule personne. Le guide LISEZMOI explique où trouver cette adresse.</p>
+  <form data-f="creer"><label class="champ">Adresse de la base Firebase<input name="db" type="url" placeholder="https://….firebasedatabase.app" autocomplete="off" required></label><p class="erreur" role="alert"></p><button class="btn">Créer le groupe</button></form>
+  <h2>Juste essayer</h2>
+  <p>Les points restent sur cet appareil. Tu pourras les partager plus tard.</p>
+  <button class="btn" data-a="essai">Essayer sans compte</button>`}
+function vParties(){
+  const l=Object.entries(D.parties).filter(([,p])=>p?.jeu).sort((a,b)=>b[1].date-a[1].date).map(([k,p])=>[k,p,bilan(p)]);
+  const li=([k,p,b])=>`<li><button class="ligne" data-a="partie" data-p="${h(k)}"><span class="emo">${h(p.jeu.emoji)}</span><span class="txt"><b>${h(p.jeu.nom)}</b><small>${h(noms(ordre(p)))}</small><small>${jour(p.date)}${b.tete.length?`, ${b.fini?"gagné par":"en tête :"} ${h(noms(b.tete))}`:""}</small></span></button></li>`;
+  const c=l.filter(x=>!x[2].fini), f=l.filter(x=>x[2].fini);
+  return `<button class="btn fort large" data-a="nouvelle">Nouvelle partie</button>
+  ${l.length?"":`<div class="vide" style="margin-top:16px"><b>Aucune partie pour l'instant.</b><p class="doux">Lance la première : tu choisis le jeu, puis les joueurs.</p></div>`}
+  ${c.length?`<h2>En cours</h2><ul class="liste">${c.map(li).join("")}</ul>`:""}
+  ${f.length?`<h2>Terminées</h2><ul class="liste">${f.map(li).join("")}</ul>`:""}`}
+function vPartie(k,p){
+  const b=bilan(p), g=p.jeu, js=ordre(p), d=b.derniere, sk=g.type==="skull";
+  const lignes=g.type==="cats"?(g.cats||[]).map((c,i)=>[i+1,c]):Array.from({length:d},(_,i)=>[d-i,"Manche "+(d-i)]);
+  const attente=d&&!complete(p,d), suite=attente?d:d+1;
+  const manque=g.type==="cats"?0:suite;
+  const cel=(n,j)=>{const c=cellule(p,n,j),x=points(p,n,c);
+    return sk?(x!=null?`<b>${signe(x)}</b><small>${c.p} sur ${c.m}</small>`:c.m!=null?`<small>mise ${c.m}</small>`:"·"):x!=null?signe(x):"·"};
+  const verbe=sk?(attente&&js.every(j=>cellule(p,d,j).m!=null)?"Noter les plis, manche ":attente?"Compléter la manche ":"Noter les mises, manche "):attente?"Compléter la manche ":"Noter la manche ";
+  return `${b.fini&&b.tete.length?`<div class="resultat">🏆 ${h(noms(b.tete))} ${b.tete.length>1?"gagnent":"gagne"} avec ${signe(b.total[b.tete[0]])} points</div>`:""}
+  ${!b.fini&&manque?`<button class="btn fort large" data-a="manche" data-n="${suite}">${verbe}${suite}${g.manches?" sur "+g.manches:""}</button>`:""}
+  ${g.type==="cats"&&!b.fini?`<p class="doux">Touche une catégorie pour noter les points.</p>`:""}
+  <div class="defile" style="margin-top:14px" tabindex="0" aria-label="Feuille de score"><table class="score"><thead><tr><th><span></span></th>${js.map(j=>`<th scope="col">${h(nomJ(j))}</th>`).join("")}</tr></thead>
+  <tbody><tr class="total"><th scope="row"><span>Total</span></th>${js.map(j=>`<td class="${b.tete.includes(j)?"tete":""}">${signe(b.total[j])}</td>`).join("")}</tr>
+  ${lignes.map(([n,t])=>`<tr><th scope="row"><button class="edit" data-a="manche" data-n="${n}" aria-label="Modifier ${h(t)}">${h(t)}</button></th>${js.map(j=>`<td>${cel(n,j)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+  <p class="doux">${h(regle(g))}. ${d&&g.type!=="cats"?"Touche une manche pour la corriger.":""}</p>
+  ${g.aide?`<details><summary>Rappel des points</summary><p>${h(g.aide)}</p></details>`:""}
+  <div class="rangee">
+    <button class="btn" data-a="joueursPartie">Changer les joueurs</button>
+    ${b.fini?`<button class="btn" data-a="rejouer">Rejouer</button>`:""}
+    ${p.fini?`<button class="btn" data-a="finir" data-v="0">Reprendre la partie</button>`:!b.fini&&b.tete.length?`<button class="btn" data-a="finir" data-v="1">Terminer maintenant</button>`:""}
+    ${d&&g.type!=="cats"?`<button class="btn danger" data-a="supManche" data-n="${d}">Effacer la manche ${d}</button>`:""}
+    <button class="btn danger" data-a="supPartie">Supprimer la partie</button>
+  </div>`}
+function vClassement(){
+  const ps=Object.values(D.parties).filter(p=>p?.jeu&&ordre(p).length>1).map(p=>[p,bilan(p)]).filter(x=>x[1].fini&&x[1].tete.length);
+  const jx={};for(const [p] of ps)jx[p.jeu.id]=p.jeu.nom;
+  if(!jx[filtre])filtre="";
+  const s={};
+  for(const [p,b] of ps)if(!filtre||p.jeu.id===filtre)for(const j of ordre(p)){
+    const x=s[j]??={n:0,v:0,r:null};x.n++;if(b.tete.includes(j))x.v++;
+    if(x.r===null||(p.jeu.sens==="bas"?b.total[j]<x.r:b.total[j]>x.r))x.r=b.total[j];
+  }
+  const l=Object.entries(s).filter(([j])=>D.joueurs[j]&&!D.joueurs[j].retire).sort((a,b)=>b[1].v-a[1].v||b[1].v/b[1].n-a[1].v/a[1].n);
+  if(!ps.length)return `<div class="vide"><b>Pas encore de classement.</b><p class="doux">Il se remplit dès qu'une partie est terminée.</p></div>`;
+  return `<label class="champ">Jeu<select data-c="filtre"><option value="">Tous les jeux</option>${Object.entries(jx).map(([k,n])=>`<option value="${h(k)}" ${k===filtre?"selected":""}>${h(n)}</option>`).join("")}</select></label>
+  <div class="defile"><table class="classement"><thead><tr><th scope="col">Joueur</th><th scope="col">Victoires</th><th scope="col">Parties</th><th scope="col">Réussite</th>${filtre?'<th scope="col">Record</th>':""}</tr></thead><tbody>
+  ${l.map(([j,x])=>`<tr><td><b>${h(nomJ(j))}</b></td><td><b>${x.v}</b></td><td>${x.n}</td><td>${Math.round(100*x.v/x.n)} %</td>${filtre?`<td>${signe(x.r)}</td>`:""}</tr>`).join("")}</tbody></table></div>`}
+function vJoueurs(){const l=actifs();return `
+  <form data-f="joueur"><label class="champ" style="margin-top:0">Ajouter un joueur<span style="display:flex;gap:8px"><input name="nom" maxlength="20" autocomplete="off" required style="flex:1"><button class="btn fort" style="margin-top:6px">Ajouter</button></span></label><p class="erreur" role="alert"></p></form>
+  ${l.length?`<ul class="liste">${l.map(([k,j])=>`<li><span class="ligne"><b class="txt">${h(j.nom)}</b></span><button class="mini" data-a="renommer" data-j="${h(k)}" aria-label="Renommer ${h(j.nom)}">Renommer</button><button class="mini danger" data-a="supJoueur" data-j="${h(k)}" aria-label="Supprimer ${h(j.nom)}">Supprimer</button></li>`).join("")}</ul>`:`<div class="vide">Ajoute les prénoms de tes amis pour commencer.</div>`}`}
+function vJeux(){return `
+  <button class="btn fort large" data-a="jeu">Créer un jeu</button>
+  ${Object.keys(D.jeux).length?`<h2>Nos jeux</h2><ul class="liste">${Object.entries(D.jeux).map(([k,g])=>`<li><button class="ligne" data-a="jeu" data-g="${h(k)}"><span class="emo">${h(g.emoji)}</span><span class="txt"><b>${h(g.nom)}</b><small>${h(regle(g))}</small></span></button><button class="mini danger" data-a="supJeu" data-g="${h(k)}" aria-label="Supprimer ${h(g.nom)}">Supprimer</button></li>`).join("")}</ul>`:""}
+  <h2>Jeux pré-enregistrés</h2><ul class="liste">${Object.values(JEUX).map(g=>`<li><span class="ligne"><span class="emo">${g.emoji}</span><span class="txt"><b>${g.nom}</b><small>${regle(g)}</small></span></span></li>`).join("")}</ul>`}
+
+/* ---------- Fenêtres ---------- */
+function fenetre(html,soumettre){
+  const d=$("#dlg");
+  d.innerHTML=`<form novalidate>${html}</form>`;
+  d.firstChild.onsubmit=e=>{e.preventDefault();const err=soumettre(e.target);if(err){const p=d.querySelector(".erreur");p.textContent=err;p.scrollIntoView({block:"nearest"})}else d.close()};
+  if(!d.open)d.showModal();
+  d.scrollTop=0;
+}
+const pied=(ok)=>`<p class="erreur" role="alert"></p><div class="pied"><button type="button" class="btn" data-a="fermer">Annuler</button><button class="btn fort">${ok}</button></div>`;
+function confirmer(titre,texte,ok){
+  return new Promise(res=>{
+    const d=$("#dlg2");
+    d.innerHTML=`<form method="dialog"><h2>${h(titre)}</h2><p>${h(texte)}</p><div class="pied"><button class="btn" value="">Annuler</button><button class="btn danger" value="oui">${h(ok)}</button></div></form>`;
+    d.firstChild.onsubmit=e=>res(e.submitter?.value==="oui");d.oncancel=()=>res(false);d.showModal();
+  });
+}
+const puce=(on,attrs,t)=>`<button type="button" class="puce" aria-pressed="${on}" ${attrs}>${t}</button>`;
+const champJoueurs=(sel)=>`<p><b>Joueurs</b></p><div class="choix" id="cj">${
+  [...actifs(),...sel.filter(j=>!D.joueurs[j]||D.joueurs[j].retire).map(j=>[j,{nom:nomJ(j)}])].map(([k,j])=>puce(sel.includes(k),`data-a="choixJ" data-j="${h(k)}"`,h(j.nom))).join("")}</div>
+  <div style="display:flex;gap:8px"><input id="nj" maxlength="20" placeholder="Nouveau joueur" aria-label="Nouveau joueur" autocomplete="off" style="flex:1"><button type="button" class="btn" data-a="ajoutRapide">Ajouter</button></div>`;
+let choix=[];
+function ajouterJoueur(nom){
+  nom=nom.trim();if(!nom)return {err:"Écris un prénom."};
+  const e=Object.entries(D.joueurs).find(([,j])=>j.nom.toLowerCase()===nom.toLowerCase());
+  if(e&&!e[1].retire)return {err:nom+" est déjà dans la liste."};
+  const k=e?e[0]:id();
+  ecrire({["joueurs/"+k]:{nom}});
+  return {k};
+}
+function fNouvelle(jeuId,joueurs){
+  const jx=tousJeux();choix=joueurs||[];let g=jeuId&&jx[jeuId]?jeuId:Object.keys(jx)[0];
+  fenetre(`<h2>Nouvelle partie</h2>
+  <label class="champ">Jeu<select name="jeu">${Object.entries(jx).map(([k,j])=>`<option value="${h(k)}" ${k===g?"selected":""}>${h(j.emoji)} ${h(j.nom)}</option>`).join("")}</select></label>
+  <label class="champ" id="cc">La partie s'arrête à (points)<input name="cible" inputmode="numeric" autocomplete="off"></label>
+  ${champJoueurs(choix)}<p class="doux">Les colonnes suivent l'ordre dans lequel tu choisis les joueurs.</p>${pied("Commencer")}`,f=>{
+    const j=jx[f.jeu.value], brut=f.cible.value.trim(), c=entier(brut);
+    if(choix.length<1)return "Choisis au moins un joueur.";
+    if(j.type==="manches"&&brut&&(c===null||c<=0))return "Le total de fin doit être un nombre positif, ou vide.";
+    const jeu={id:f.jeu.value,nom:j.nom,emoji:j.emoji,type:j.type,sens:j.sens};
+    if(j.type==="manches"&&c)jeu.cible=c;
+    for(const k of ["manches","cats","aide"])if(j[k])jeu[k]=j[k];
+    const k=id();
+    ecrire({["parties/"+k]:{jeu,date:Date.now(),ordre:[...choix]}});
+    aller({v:"partie",p:k});
+  });
+  const s=$("#dlg select"), maj=()=>{const j=jx[s.value];$("#cc").hidden=j.type!=="manches";$("#dlg [name=cible]").value=j.cible??""};
+  s.onchange=maj;maj();
+}
+function fManche(k,n){
+  const p=D.parties[k], js=ordre(p), g=p.jeu, avant={}, val={};
+  for(const j of js){avant[j]={...cellule(p,n,j)};val[j]={...avant[j]}}
+  const titre=g.type==="cats"?g.cats[n-1]:"Manche "+n;
+  const enregistrer=()=>{
+    const m={};
+    for(const j of js)for(const c of ["s","m","p","b"])if((val[j][c]??null)!==(avant[j][c]??null))m[`parties/${k}/manches/m${n}/${j}/${c}`]=val[j][c]??null;
+    if(Object.keys(m).length)ecrire(m);
+  };
+  if(g.type!=="skull"){
+    fenetre(`<h2>${h(titre)}</h2><p class="doux">Laisse vide si tu ne connais pas encore le score.</p>${js.map(j=>`<div class="pt"><span id="l${h(j)}">${h(nomJ(j))}</span><button type="button" class="puce" data-a="signe" aria-label="Changer le signe pour ${h(nomJ(j))}">±</button><input name="${h(j)}" inputmode="numeric" autocomplete="off" enterkeyhint="next" placeholder="—" aria-labelledby="l${h(j)}" value="${val[j].s??""}"></div>`).join("")}${pied("Enregistrer")}`,f=>{
+      for(const j of js){const t=f.elements[j].value.trim(), x=entier(t);if(t&&x===null)return `Le score de ${nomJ(j)} doit être un nombre entier.`;val[j].s=x}
+      enregistrer();
+    });
+    return;
+  }
+  const corps=()=>{
+    const mises=js.every(j=>val[j].m!=null), plis=js.reduce((a,j)=>a+(val[j].p||0),0), tm=js.reduce((a,j)=>a+(val[j].m||0),0);
+    const nb=(j,c)=>Array.from({length:n+1},(_,i)=>puce(val[j][c]===i,`data-j="${h(j)}" data-k="${c}" data-x="${i}" aria-label="${c==="m"?"Mise":"Plis"} ${i}, ${h(nomJ(j))}"`,i)).join("");
+    return `<p class="doux">${mises?`Mises : ${tm} pour ${n} plis. Plis notés : ${plis} sur ${n}.`:"Note d'abord les mises, enregistre, puis reviens noter les plis à la fin de la manche."}</p>`+js.map(j=>{
+      const x=points(p,n,val[j]);
+      return `<div class="sk"><b>${h(nomJ(j))}</b>${x!=null?` <span class="doux">${signe(x)} points</span>`:""}
+      <div class="doux">Mise</div><div class="choix">${nb(j,"m")}</div>
+      ${val[j].m!=null?`<div class="doux">Plis gagnés</div><div class="choix">${nb(j,"p")}</div>`:""}
+      ${val[j].m!=null&&val[j].m===val[j].p?`<div class="doux">Bonus : ${val[j].b||0}</div><div class="choix">${[10,20,30,40].map(b=>`<button type="button" class="puce" data-j="${h(j)}" data-k="b" data-x="${b}">+${b}</button>`).join("")}<button type="button" class="puce" data-j="${h(j)}" data-k="b" data-x="0">Effacer</button></div>`:""}</div>`}).join("")};
+  fenetre(`<h2>${h(titre)} sur ${g.manches}</h2><div id="sk"></div>${pied("Enregistrer")}`,()=>{
+    for(const j of js)if(val[j].m!==val[j].p)val[j].b=null;
+    enregistrer();
+  });
+  const z=$("#sk");z.innerHTML=corps();
+  z.onclick=e=>{
+    const b=e.target.closest("[data-k]");if(!b)return;
+    const {j,k:c,x}=b.dataset, v=val[j];
+    if(c==="b")v.b=+x?(v.b||0)+ +x:null;else v[c]=v[c]===+x?null:+x;
+    z.innerHTML=corps();
+    z.querySelector(`[data-j="${CSS.escape(j)}"][data-k="${c}"][data-x="${x}"]`)?.focus({preventScroll:true});
+  };
+}
+function fJeu(k){
+  const g=k?D.jeux[k]:{nom:"",emoji:"🎲",type:"manches",sens:"haut"};
+  const opt=(v,l)=>Object.entries(l).map(([a,t])=>`<option value="${a}" ${a===v?"selected":""}>${t}</option>`).join("");
+  fenetre(`<h2>${k?"Modifier le jeu":"Créer un jeu"}</h2>
+  <label class="champ">Nom du jeu<input name="nom" maxlength="30" value="${h(g.nom)}" autocomplete="off"></label>
+  <label class="champ">Emoji<input name="emoji" maxlength="8" value="${h(g.emoji)}" autocomplete="off"></label>
+  <label class="champ">Qui gagne ?<select name="sens">${opt(g.sens,{haut:"Le plus de points",bas:"Le moins de points"})}</select></label>
+  <label class="champ">Feuille de score<select name="type">${opt(g.type,{manches:"Un score par manche",cats:"Une ligne par catégorie"})}</select></label>
+  <div id="fm"><label class="champ">Fin à combien de points ? (facultatif)<input name="cible" inputmode="numeric" value="${g.cible??""}" autocomplete="off"></label>
+  <label class="champ">Nombre de manches (facultatif)<input name="manches" inputmode="numeric" value="${g.manches??""}" autocomplete="off"></label></div>
+  <div id="fc"><label class="champ">Catégories, séparées par des virgules<input name="cats" value="${h((g.cats||[]).join(", "))}" placeholder="Villes, Routes, Bonus" autocomplete="off"></label></div>
+  <label class="champ">Rappel des règles (facultatif)<input name="aide" maxlength="400" value="${h(g.aide||"")}" autocomplete="off"></label>
+  ${k?`<p class="doux">Les parties déjà créées gardent leurs anciens réglages.</p>`:""}${pied("Enregistrer")}`,f=>{
+    const nom=f.nom.value.trim();if(!nom)return "Donne un nom au jeu.";
+    const o={nom,emoji:f.emoji.value.trim()||"🎲",type:f.type.value,sens:f.sens.value};
+    if(o.type==="cats"){o.cats=f.cats.value.split(",").map(x=>x.trim()).filter(Boolean);if(!o.cats.length)return "Écris au moins une catégorie."}
+    else for(const c of ["cible","manches"]){const t=f[c].value.trim(),x=entier(t);if(t&&(x===null||x<=0))return "Les limites doivent être des nombres positifs, ou vides.";if(x)o[c]=x}
+    if(f.aide.value.trim())o.aide=f.aide.value.trim();
+    ecrire({["jeux/"+(k||id())]:o});
+  });
+  const s=$("#dlg [name=type]"),maj=()=>{$("#fm").hidden=s.value==="cats";$("#fc").hidden=s.value!=="cats"};s.onchange=maj;maj();
+}
+function fReglages(){
+  fenetre(`<h2>Partager et sauvegarder</h2>${cfg.local?`<p>Tu es en mode essai. Pour jouer à plusieurs, crée le groupe : tes points actuels seront repris.</p><div class="rangee"><button type="button" class="btn fort" data-a="quitter">Passer en groupe</button></div>`:
+  `<p>Envoie ce lien à tes amis. Toute personne qui l'a peut voir et modifier les points.</p><label class="champ">Lien d'invitation<input readonly value="${h(lien())}"></label><button type="button" class="btn fort large" data-a="partager">Partager le lien</button><p id="copie" class="doux" role="status"></p>
+  ${navigator.standalone||matchMedia("(display-mode:standalone)").matches?"":`<h2 style="margin-top:24px">Installer sur le téléphone</h2><p>Sur iPhone, dans Safari : touche les trois points en bas, puis <b>Partager</b>, <b>En voir plus</b>, <b>Sur l'écran d'accueil</b> et <b>Ajouter</b>. Sur un iPhone plus ancien, touche directement le bouton de partage de Safari.</p>`}`}
+  <h2 style="margin-top:24px">Sauvegarde</h2><p class="doux">Un fichier avec tous les joueurs, jeux et parties.</p>
+  <div class="rangee"><button type="button" class="btn" data-a="exporter">Télécharger</button><button type="button" class="btn" data-a="importer">Restaurer</button></div>
+  <p class="erreur" role="alert"></p><div class="pied"><button type="button" class="btn" data-a="fermer">Fermer</button></div>`,()=>{});
+}
+
+/* ---------- Actions ---------- */
+const A={
+  retour:()=>aller({v:"parties"}), onglet:d=>aller({v:d.v}), partie:d=>aller({v:"partie",p:d.p}),
+  fermer:()=>$("#dlg").close(), essai:()=>ouvrir({local:true}), reglages:fReglages,
+  nouvelle:()=>fNouvelle(), manche:d=>fManche(vue.p,+d.n), jeu:d=>fJeu(d.g),
+  rejouer(){const p=D.parties[vue.p];fNouvelle(p.jeu.id,ordre(p).filter(j=>D.joueurs[j]&&!D.joueurs[j].retire))},
+  choixJ(d,b){choix=choix.includes(d.j)?choix.filter(x=>x!==d.j):[...choix,d.j];b.setAttribute("aria-pressed",choix.includes(d.j))},
+  ajoutRapide(){
+    const r=ajouterJoueur($("#nj").value), e=$("#dlg .erreur");e.textContent=r.err||"";if(r.err)return;
+    choix.push(r.k);$("#cj").insertAdjacentHTML("beforeend",puce(true,`data-a="choixJ" data-j="${h(r.k)}"`,h(nomJ(r.k))));$("#nj").value="";$("#nj").focus();
+  },
+  signe(d,b){const i=b.nextElementSibling;i.value=i.value.startsWith("-")?i.value.slice(1):"-"+i.value;i.focus()},
+  joueursPartie(){
+    const k=vue.p;choix=ordre(D.parties[k]);
+    fenetre(`<h2>Joueurs de la partie</h2>${champJoueurs(choix)}<p class="doux">Un joueur retiré garde ses points si tu le remets.</p>${pied("Enregistrer")}`,()=>{
+      if(!choix.length)return "Garde au moins un joueur.";ecrire({[`parties/${k}/ordre`]:[...choix]})});
+  },
+  finir:d=>ecrire({[`parties/${vue.p}/fini`]:d.v==="1"?true:null}),
+  async supManche(d){const k=vue.p;if(await confirmer("Effacer la manche "+d.n+" ?","Les points de cette manche seront perdus pour tout le monde.","Effacer"))ecrire({[`parties/${k}/manches/m${d.n}`]:null})},
+  async supPartie(){const k=vue.p;if(await confirmer("Supprimer la partie ?","Elle disparaîtra aussi du classement, pour tout le monde.","Supprimer")){aller({v:"parties"});ecrire({["parties/"+k]:null})}},
+  async supJoueur(d){if(await confirmer(`Supprimer ${nomJ(d.j)} ?`,"Son nom reste dans les anciennes parties. Pour annuler, ajoute de nouveau le même nom.","Supprimer"))ecrire({[`joueurs/${d.j}/retire`]:true})},
+  async supJeu(d){if(await confirmer(`Supprimer ${D.jeux[d.g].nom} ?`,"Les parties déjà jouées sont conservées.","Supprimer"))ecrire({["jeux/"+d.g]:null})},
+  renommer(d){fenetre(`<h2>Renommer</h2><label class="champ">Nom<input name="nom" maxlength="20" value="${h(nomJ(d.j))}" autocomplete="off"></label>${pied("Enregistrer")}`,f=>{
+    const n=f.nom.value.trim();if(!n)return "Écris un prénom.";
+    if(Object.entries(D.joueurs).some(([k,j])=>k!==d.j&&!j.retire&&j.nom.toLowerCase()===n.toLowerCase()))return n+" est déjà dans la liste.";
+    ecrire({[`joueurs/${d.j}/nom`]:n})})},
+  quitter(){$("#dlg").close();cfg=null;dessiner()},
+  async partager(){
+    try{if(navigator.share)await navigator.share({title:"Nos points",url:lien()});else{await navigator.clipboard.writeText(lien());$("#copie").textContent="Lien copié."}}
+    catch(e){if(e.name!=="AbortError")$("#copie").textContent="Copie le lien affiché au-dessus."}
+  },
+  exporter(){
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(D,null,1)],{type:"application/json"}));
+    a.download="nos-points-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+  },
+  importer(){
+    const i=document.createElement("input");i.type="file";i.accept=".json,application/json";
+    i.onchange=async()=>{
+      try{
+        const o=JSON.parse(await i.files[0].text());
+        if(!o||typeof o.joueurs!=="object"||typeof o.parties!=="object")throw 0;
+        const m=aPlat(o);
+        $("#dlg").close();
+        if(await confirmer("Restaurer cette sauvegarde ?",`${Object.keys(o.parties).length} parties seront ajoutées. Celles qui existent déjà reprendront leur version sauvegardée.`,"Restaurer")&&Object.keys(m).length)ecrire(m);
+      }catch{$("#dlg .erreur").textContent="Ce fichier n'est pas une sauvegarde de l'appli."}
+    };i.click();
+  }
+};
+function aPlat(o){const m={};for(const s of ["joueurs","jeux","parties"])for(const k in o[s]||{})if(/^[a-z0-9]+$/.test(k))m[s+"/"+k]=o[s][k];return m}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b)A[b.dataset.a](b.dataset,b)});
+document.addEventListener("change",e=>{if(e.target.dataset.c==="filtre"){filtre=e.target.value;dessiner()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="nj"){e.preventDefault();A.ajoutRapide()}});
+document.addEventListener("submit",async e=>{
+  const f=e.target, t=f.dataset.f;if(!t)return;e.preventDefault();
+  const err=x=>f.querySelector(".erreur").textContent=x;
+  if(t==="joueur"){const r=ajouterJoueur(f.nom.value);if(r.err)err(r.err);else document.querySelector("[data-f=joueur] input").focus()}
+  if(t==="rejoindre"){const c=lireLien(f.lien.value.trim());if(c)ouvrir(c);else err("Ce lien n'est pas valide. Copie-le en entier.")}
+  if(t==="creer"){
+    const db=f.db.value.trim().replace(/\/+$/,"");
+    if(!BASE_OK.test(db))return err("L'adresse doit ressembler à https://….firebasedatabase.app");
+    const c={db,g:id(20)}, m={cree:Date.now(),...aPlat(lire("cpj.local",{}).serveur||{})};
+    f.querySelector("button").disabled=true;err("Connexion…");
+    try{
+      const r=await fetch(`${db}/groupes/${c.g}.json`,{method:"PATCH",body:JSON.stringify(m)});
+      if(!r.ok){f.querySelector("button").disabled=false;return err("La base refuse l'accès. Vérifie que les règles du guide sont bien publiées.")}
+      ouvrir(c);
+    }catch{f.querySelector("button").disabled=false;err("Base injoignable. Vérifie l'adresse et ta connexion.")}
+  }
+});
+
+/* ---------- Démarrage ---------- */
+if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+navigator.storage?.persist?.().catch(()=>{});
+{const c=lireLien(location.href)||lire("cpj.cfg",null);if(c)ouvrir(c);else dessiner()}
+</script>
+</body>
+</html>
