@@ -5,49 +5,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#14463a">
+<meta name="theme-color" content="#2340c4" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#1a2a86" media="(prefers-color-scheme:dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Nos points">
 <title>Nos points</title>
 <link rel="apple-touch-icon" href="icone.png">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2314463a'/><text x='50' y='70' font-size='56' text-anchor='middle'>🎲</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' fill='none' stroke-linecap='round'><rect width='512' height='512' rx='112' fill='%232340c4'/><path stroke='white' stroke-width='42' d='M139 136 133 380M216 130 214 384M293 134 297 378M374 128 377 382'/><path stroke='%232340c4' stroke-width='74' d='M82 172 430 344'/><path stroke='%23ffe14d' stroke-width='42' d='M82 172 430 344'/></svg>">
 <style>
+/* Identité : une feuille de score. Encre bleue, stylo rouge et vert, surligneur jaune, papier quadrillé. */
 :root{
   color-scheme:light dark;
-  --tapis:#14463a; --sur-tapis:#f3f7f2;
-  --fond:#eef2ec; --carte:#ffffff; --texte:#17231e; --doux:#5a6a62; --trait:#d5ddd4;
-  --action:#1c6350; --sur-action:#ffffff; --or:#f6d874; --sur-or:#3c2e00; --danger:#b3322a;
+  --tapis:#2340c4; --sur-tapis:#ffffff;
+  --fond:#f5f7fe; --carreau:#dfe5f8; --carte:#ffffff; --texte:#171c3a; --doux:#545c80; --trait:#d3daf1;
+  --action:#2340c4; --sur-action:#ffffff; --or:#ffe14d; --sur-or:#2b2500; --danger:#c01f3a; --vert:#0b7345;
 }
 @media (prefers-color-scheme:dark){:root{
-  --tapis:#0f342b; --fond:#101814; --carte:#1a2520; --texte:#e9f0eb; --doux:#9fb0a7; --trait:#314039;
-  --action:#7fd0b4; --sur-action:#06251c; --or:#e3c35a; --sur-or:#2c2200; --danger:#ff9187;
+  --tapis:#1a2a86; --fond:#0f1328; --carreau:#191f3c; --carte:#1a2040; --texte:#eceffc; --doux:#a7afd2; --trait:#323a63;
+  --action:#aebdff; --sur-action:#10173a; --danger:#ff95a3; --vert:#74dba8;
 }}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.45 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100dvh}
+body{margin:0;background:linear-gradient(var(--carreau) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--carreau) 1px,transparent 1px) 0 0/24px 24px,var(--fond);color:var(--texte);font:16px/1.45 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100dvh}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--or);outline-offset:2px}
 header{background:var(--tapis);color:var(--sur-tapis);padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
 .barre{max-width:760px;margin:auto;display:flex;align-items:center;gap:8px;min-height:44px}
-.barre h1{font-size:1.25rem;margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.barre button{background:none;border:1px solid #ffffff55;border-radius:10px;min-height:44px;padding:0 14px;color:inherit}
+#logo{flex:none;width:34px;height:34px}
+.barre h1{font-size:1.4rem;font-weight:800;margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.barre button{background:none;border:1px solid #ffffff55;border-radius:8px;min-height:44px;padding:0 14px;color:inherit}
 #etat{max-width:760px;margin:auto;font-size:.85rem}
 main{max-width:760px;margin:auto;padding:16px 16px calc(100px + env(safe-area-inset-bottom))}
 nav{position:fixed;inset:auto 0 0;background:var(--carte);border-top:1px solid var(--trait);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;max-width:190px;min-height:60px;border:0;background:none;color:var(--doux);font-size:.85rem;border-top:3px solid transparent}
-nav button[aria-current=page]{color:var(--action);font-weight:700;border-top-color:var(--action)}
-h2{font-size:1.05rem;margin:28px 0 10px}
+nav button{flex:1;max-width:190px;min-height:60px;border:0;background:none;color:var(--doux);font-size:.85rem}
+nav span{padding:3px 9px;border-radius:4px 9px 5px 8px}
+nav button[aria-current=page]{font-weight:700}
+nav button[aria-current=page] span{background:var(--or);color:var(--sur-or)}
+h2{font-size:1.15rem;font-weight:800;margin:28px 0 10px}
 h2:first-child{margin-top:4px}
 p{margin:8px 0}
+.liste,.defile,.vide{border:1px solid var(--trait)}
 .doux{color:var(--doux);font-size:.9rem}
-.btn{min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--trait);background:var(--carte);font-weight:600}
+.btn{min-height:48px;padding:0 18px;border-radius:8px;border:1px solid var(--trait);background:var(--carte);font-weight:600}
 .btn.fort{background:var(--action);color:var(--sur-action);border-color:transparent}
 .btn.danger{color:var(--danger)}
 .btn.large{width:100%}
 .rangee{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.liste{list-style:none;margin:0;padding:0;background:var(--carte);border-radius:14px;overflow:hidden}
+.liste{list-style:none;margin:0;padding:0;background:var(--carte);border-radius:8px;overflow:hidden}
 .liste>li{display:flex;align-items:center;border-top:1px solid var(--trait)}
 .liste>li:first-child{border:0}
 .ligne{flex:1;min-width:0;display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;padding:12px 14px;min-height:60px}
@@ -56,11 +62,11 @@ p{margin:8px 0}
 .ligne small{display:block;color:var(--doux)}
 .mini{border:0;background:none;min-width:48px;min-height:48px;color:var(--action);font-weight:600;padding:0 14px}
 .mini.danger{color:var(--danger)}
-.defile{overflow-x:auto;background:var(--carte);border-radius:14px}
+.defile{overflow-x:auto;background:var(--carte);border-radius:8px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 th,td{padding:10px 8px;text-align:center;border-top:1px solid var(--trait);min-width:72px}
 thead th{border-top:0;max-width:110px;overflow-wrap:anywhere;vertical-align:bottom}
-table.score th:first-child{position:sticky;left:0;background:var(--carte);z-index:1;text-align:left;min-width:92px;max-width:130px;padding:0}
+table.score th:first-child{position:sticky;left:0;background:var(--carte);z-index:1;text-align:left;min-width:92px;max-width:130px;padding:0;border-right:2px solid var(--danger)}
 table.score th:first-child>span{padding:10px 12px;display:block}
 .total td,.total th{font-size:1.35rem;font-weight:800}
 .total th{font-size:1rem}
@@ -70,15 +76,15 @@ td small{display:block;color:var(--doux);font-size:.75rem}
 .classement th,.classement td{min-width:0;padding:12px 6px}
 .classement thead th{font-size:.85rem;overflow-wrap:normal}
 .classement th:first-child,.classement td:first-child{text-align:left;padding-left:14px}
-.resultat{background:var(--or);color:var(--sur-or);border-radius:14px;padding:14px 16px;font-weight:700;font-size:1.15rem;margin-bottom:14px}
+.resultat{background:var(--or);color:var(--sur-or);border-radius:8px;padding:14px 16px;font-weight:700;font-size:1.15rem;margin-bottom:14px}
 label.champ{display:block;margin:14px 0;font-weight:600}
 label.champ input,label.champ select{display:block;width:100%;margin-top:6px}
-input:not([type=checkbox]),select{min-height:48px;padding:0 12px;border:1px solid var(--doux);border-radius:10px;background:var(--fond);font-weight:400;min-width:0}
+input:not([type=checkbox]),select{min-height:48px;padding:0 12px;border:1px solid var(--doux);border-radius:8px;background:var(--fond);font-weight:400;min-width:0}
 .choix{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.puce{min-height:44px;min-width:44px;padding:0 12px;border-radius:10px;border:1px solid var(--trait);background:var(--fond);font-weight:600}
+.puce{min-height:44px;min-width:44px;padding:0 12px;border-radius:8px;border:1px solid var(--trait);background:var(--fond);font-weight:600}
 .puce[aria-pressed=true]{background:var(--action);color:var(--sur-action);border-color:transparent}
 dialog{border:0;padding:0;background:var(--carte);color:var(--texte);width:min(560px,100%);max-width:100%;max-height:92dvh;border-radius:18px 18px 0 0;margin:auto auto 0;overflow:auto}
-dialog::backdrop{background:#04100ca8}
+dialog::backdrop{background:#0a0f2ba8}
 dialog form{padding:20px 18px 0}
 dialog h2{font-size:1.25rem;margin:0 0 6px}
 .pied{position:sticky;bottom:0;background:var(--carte);display:flex;gap:10px;padding:14px 0 calc(16px + env(safe-area-inset-bottom));margin-top:10px}
@@ -90,12 +96,21 @@ dialog h2{font-size:1.25rem;margin:0 0 6px}
 .sk{border-top:1px solid var(--trait);padding:12px 0}
 .sk b{font-size:1.1rem}
 .sk .choix{margin:4px 0 10px}
+.ok{color:var(--vert)}
+.ko{color:var(--danger)}
+td.tete .ok,td.tete .ko,td.tete small{color:inherit}
+.etapes{display:flex;gap:8px;list-style:none;margin:0 0 12px;padding:0}
+.etapes li{flex:1;padding:8px 10px;border-bottom:3px solid var(--trait);color:var(--doux);background:var(--carte)}
+.etapes [aria-current]{border-color:var(--action);color:var(--texte);font-weight:700}
+.accueil{display:flex;align-items:center;gap:16px;margin:8px 0 28px}
+.accueil svg{width:88px;height:88px;flex:none;border-radius:20px}
+.accueil p{font-size:1.15rem;font-weight:600;margin:0}
 .erreur{color:var(--danger);font-weight:600}
-.vide{background:var(--carte);border-radius:14px;padding:20px 16px}
+.vide{background:var(--carte);border-radius:8px;padding:20px 16px}
 </style>
 </head>
 <body>
-<header><div class="barre"><button id="retour" data-a="retour" hidden>Retour</button><h1 id="titre">Nos points</h1><button id="inviter" data-a="reglages">Partager</button></div><div id="etat" role="status"></div></header>
+<header><div class="barre"><button id="retour" data-a="retour" hidden>Retour</button><span id="logo" aria-hidden="true"></span><h1 id="titre">Nos points</h1><button id="inviter" data-a="reglages">Partager</button></div><div id="etat" role="status"></div></header>
 <main id="vue"></main>
 <nav id="nav" aria-label="Menu"></nav>
 <dialog id="dlg"></dialog>
@@ -109,7 +124,7 @@ dialog h2{font-size:1.25rem;margin:0 0 6px}
    cible : la partie s'arrête quand un joueur atteint ce total ; manches : nombre de manches prévu */
 const JEUX = {
   skull:{nom:"Skull King",emoji:"🏴‍☠️",type:"skull",sens:"haut",manches:10,
-    aide:"Mise réussie : 20 points par pli, plus les bonus. Mise ratée : −10 par pli d'écart. Mise zéro : ±10 × le numéro de la manche. Bonus : 14 de couleur +10, 14 noir +20, sirène prise par un pirate +20, pirate pris par le Skull King +30, Skull King pris par une sirène +40."},
+    aide:"Mise réussie : 20 points par pli, plus les bonus. Mise ratée : −10 par pli d'écart et aucun bonus. Mise zéro : ±10 × le numéro de la manche. Bonus : 14 de couleur +10, 14 noir +20, sirène prise par un pirate +20, pirate pris par le Skull King +30, Skull King pris par une sirène +40."},
   flip7:{nom:"Flip 7",emoji:"7️⃣",type:"manches",sens:"haut",cible:200,
     aide:"Additionne tes cartes numéro, double si tu as le ×2, ajoute tes cartes bonus, puis +15 si tu as 7 numéros différents. Si tu as sauté : 0."},
   rami:{nom:"Rami",emoji:"🃏",type:"manches",sens:"bas",cible:500,
@@ -120,6 +135,7 @@ const JEUX = {
 const $=s=>document.querySelector(s);
 const h=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const id=(n=10)=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>"abcdefghijkmnpqrstuvwxyz23456789"[x%32]).join("");
+const LOGO='<svg viewBox="0 0 512 512" fill="none" stroke-linecap="round" aria-hidden="true"><rect width="512" height="512" fill="#2340c4"/><path stroke="#fff" stroke-width="42" d="M139 136 133 380M216 130 214 384M293 134 297 378M374 128 377 382"/><path stroke="#2340c4" stroke-width="74" d="M82 172 430 344"/><path stroke="#ffe14d" stroke-width="42" d="M82 172 430 344"/></svg>';
 const clone=o=>JSON.parse(JSON.stringify(o));
 const lire=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const garder=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
@@ -224,6 +240,9 @@ function points(p,n,c){
   if(c.m!==c.p)return c.m===0?-10*n:-10*Math.abs(c.m-c.p);
   return (c.m===0?10*n:20*c.m)+(c.b||0);
 }
+// Skull King : "m" tant qu'il manque une mise, puis "p" pour les plis.
+const etape=(p,n)=>ordre(p).every(j=>cellule(p,n,j).m!=null)?"p":"m";
+const etapes=e=>`<ol class="etapes"><li ${e==="m"?'aria-current="step"':""}>1. Mises</li><li ${e==="p"?'aria-current="step"':""}>2. Plis et bonus</li></ol>`;
 const complete=(p,n)=>ordre(p).length>0&&ordre(p).every(j=>rempli(p,cellule(p,n,j)));
 function bilan(p){
   const js=ordre(p), d=derniere(p), g=p.jeu, total={};
@@ -256,14 +275,16 @@ function dessiner(){
   const accueil=!cfg, partie=vue.v==="partie"&&D.parties?.[vue.p];
   if(vue.v==="partie"&&!partie)vue={v:"parties"};
   $("#nav").hidden=accueil;$("#inviter").hidden=accueil;$("#retour").hidden=accueil||!partie;
+  $("#logo").hidden=accueil||!!partie;
   $("#titre").textContent=accueil?"Nos points":partie?partie.jeu.emoji+" "+partie.jeu.nom:ONGLETS[vue.v];
-  $("#nav").innerHTML=Object.entries(ONGLETS).map(([k,t])=>`<button data-a="onglet" data-v="${k}" ${k===vue.v||(partie&&k==="parties")?'aria-current="page"':""}>${t}</button>`).join("");
+  $("#nav").innerHTML=Object.entries(ONGLETS).map(([k,t])=>`<button data-a="onglet" data-v="${k}" ${k===vue.v||(partie&&k==="parties")?'aria-current="page"':""}><span>${t}</span></button>`).join("");
   const x=$(".defile")?.scrollLeft||0;
   $("#vue").innerHTML=accueil?vAccueil():partie?vPartie(vue.p,partie):{parties:vParties,classement:vClassement,joueurs:vJoueurs,jeux:vJeux}[vue.v]();
   if($(".defile"))$(".defile").scrollLeft=x;
   afficherEtat();
 }
 function vAccueil(){return `
+  <div class="accueil">${LOGO}<p>La feuille de score de vos soirées jeux, partagée entre amis.</p></div>
   <h2>Rejoindre mes amis</h2>
   <p>Ouvre le lien d'invitation reçu, ou colle-le ici.</p>
   <form data-f="rejoindre"><label class="champ">Lien d'invitation<input name="lien" autocomplete="off" required></label><p class="erreur" role="alert"></p><button class="btn fort">Rejoindre</button></form>
@@ -287,9 +308,11 @@ function vPartie(k,p){
   const attente=d&&!complete(p,d), suite=attente?d:d+1;
   const manque=g.type==="cats"?0:suite;
   const cel=(n,j)=>{const c=cellule(p,n,j),x=points(p,n,c);
-    return sk?(x!=null?`<b>${signe(x)}</b><small>${c.p} sur ${c.m}</small>`:c.m!=null?`<small>mise ${c.m}</small>`:"·"):x!=null?signe(x):"·"};
-  const verbe=sk?(attente&&js.every(j=>cellule(p,d,j).m!=null)?"Noter les plis, manche ":attente?"Compléter la manche ":"Noter les mises, manche "):attente?"Compléter la manche ":"Noter la manche ";
+    return sk?(x!=null?`<b class="${x<0?"ko":"ok"}">${signe(x)}</b><small>${c.p} sur ${c.m}</small>`:c.m!=null?`<small>mise ${c.m}</small>`:"·"):x!=null?signe(x):"·"};
+  const et=sk&&attente?etape(p,d):"m";
+  const verbe=sk?(et==="p"?"Noter les plis, manche ":attente?"Compléter les mises, manche ":"Noter les mises, manche "):attente?"Compléter la manche ":"Noter la manche ";
   return `${b.fini&&b.tete.length?`<div class="resultat">🏆 ${h(noms(b.tete))} ${b.tete.length>1?"gagnent":"gagne"} avec ${signe(b.total[b.tete[0]])} points</div>`:""}
+  ${sk&&!b.fini?etapes(et)+(et==="p"?`<p><b>Mises :</b> ${js.map(j=>h(nomJ(j))+" "+cellule(p,d,j).m).join(", ")}. Jouez la manche, puis notez les plis.</p>`:""):""}
   ${!b.fini&&manque?`<button class="btn fort large" data-a="manche" data-n="${suite}">${verbe}${suite}${g.manches?" sur "+g.manches:""}</button>`:""}
   ${g.type==="cats"&&!b.fini?`<p class="doux">Touche une catégorie pour noter les points.</p>`:""}
   <div class="defile" style="margin-top:14px" tabindex="0" aria-label="Feuille de score"><table class="score"><thead><tr><th><span></span></th>${js.map(j=>`<th scope="col">${h(nomJ(j))}</th>`).join("")}</tr></thead>
@@ -374,7 +397,7 @@ function fNouvelle(jeuId,joueurs){
   const s=$("#dlg select"), maj=()=>{const j=jx[s.value];$("#cc").hidden=j.type!=="manches";$("#dlg [name=cible]").value=j.cible??""};
   s.onchange=maj;maj();
 }
-function fManche(k,n){
+function fManche(k,n,phase){
   const p=D.parties[k], js=ordre(p), g=p.jeu, avant={}, val={};
   for(const j of js){avant[j]={...cellule(p,n,j)};val[j]={...avant[j]}}
   const titre=g.type==="cats"?g.cats[n-1]:"Manche "+n;
@@ -390,22 +413,26 @@ function fManche(k,n){
     });
     return;
   }
-  const corps=()=>{
-    const mises=js.every(j=>val[j].m!=null), plis=js.reduce((a,j)=>a+(val[j].p||0),0), tm=js.reduce((a,j)=>a+(val[j].m||0),0);
-    const nb=(j,c)=>Array.from({length:n+1},(_,i)=>puce(val[j][c]===i,`data-j="${h(j)}" data-k="${c}" data-x="${i}" aria-label="${c==="m"?"Mise":"Plis"} ${i}, ${h(nomJ(j))}"`,i)).join("");
-    return `<p class="doux">${mises?`Mises : ${tm} pour ${n} plis. Plis notés : ${plis} sur ${n}.`:"Note d'abord les mises, enregistre, puis reviens noter les plis à la fin de la manche."}</p>`+js.map(j=>{
-      const x=points(p,n,val[j]);
-      return `<div class="sk"><b>${h(nomJ(j))}</b>${x!=null?` <span class="doux">${signe(x)} points</span>`:""}
-      <div class="doux">Mise</div><div class="choix">${nb(j,"m")}</div>
-      ${val[j].m!=null?`<div class="doux">Plis gagnés</div><div class="choix">${nb(j,"p")}</div>`:""}
-      ${val[j].m!=null&&val[j].m===val[j].p?`<div class="doux">Bonus : ${val[j].b||0}</div><div class="choix">${[10,20,30,40].map(b=>`<button type="button" class="puce" data-j="${h(j)}" data-k="b" data-x="${b}">+${b}</button>`).join("")}<button type="button" class="puce" data-j="${h(j)}" data-k="b" data-x="0">Effacer</button></div>`:""}</div>`}).join("")};
-  fenetre(`<h2>${h(titre)} sur ${g.manches}</h2><div id="sk"></div>${pied("Enregistrer")}`,()=>{
-    for(const j of js)if(val[j].m!==val[j].p)val[j].b=null;
-    enregistrer();
+  const e=phase||etape(p,n);
+  const somme=c=>js.reduce((a,j)=>a+(val[j][c]||0),0);
+  const nb=(j,c)=>`<div class="choix">${Array.from({length:n+1},(_,i)=>puce(val[j][c]===i,`data-j="${h(j)}" data-k="${c}" data-x="${i}" aria-label="${c==="m"?"Mise":"Plis"} ${i}, ${h(nomJ(j))}"`,i)).join("")}</div>`;
+  const corps=()=>e==="m"?
+    `<p>Combien de plis chacun annonce-t-il ? <span class="doux">Total : ${somme("m")} pour ${n} ${n>1?"plis":"pli"}.</span></p>`+js.map(j=>`<div class="sk"><b>${h(nomJ(j))}</b>${nb(j,"m")}</div>`).join(""):
+    `<p>Combien de plis chacun a-t-il gagnés ? <span class="doux">Notés : ${somme("p")} sur ${n}.</span></p>`+js.map(j=>{
+      const v=val[j], x=points(p,n,v);
+      return `<div class="sk"><b>${h(nomJ(j))}</b> <span class="doux">mise ${v.m}</span>${x!=null?` <b class="${x<0?"ko":"ok"}">${x<0?"Raté":"Réussi"}, ${signe(x)} points</b>`:""}${nb(j,"p")}
+      ${v.m===v.p?`<div class="doux">Bonus : ${v.b||0}</div><div class="choix">${[10,20,30,40].map(b=>`<button type="button" class="puce" data-j="${h(j)}" data-k="b" data-x="${b}">+${b}</button>`).join("")}<button type="button" class="puce" data-j="${h(j)}" data-k="b" data-x="0">Effacer</button></div>`:""}</div>`}).join("")+
+    `<button type="button" class="mini" data-mises style="padding-left:0">Corriger les mises</button>`;
+  const garderTout=()=>{for(const j of js)if(val[j].m!==val[j].p)val[j].b=null;enregistrer()};
+  fenetre(`<h2>${h(titre)} sur ${g.manches}</h2>${etapes(e)}<div id="sk"></div>${pied(e==="m"?"Valider":"Enregistrer")}`,()=>{
+    garderTout();
+    // Mises corrigées après coup : retour aux plis déjà notés.
+    if(e==="m"&&js.some(j=>val[j].p!=null))setTimeout(()=>fManche(k,n));
   });
   const z=$("#sk");z.innerHTML=corps();
-  z.onclick=e=>{
-    const b=e.target.closest("[data-k]");if(!b)return;
+  z.onclick=ev=>{
+    if(ev.target.closest("[data-mises]")){garderTout();return fManche(k,n,"m")}
+    const b=ev.target.closest("[data-k]");if(!b)return;
     const {j,k:c,x}=b.dataset, v=val[j];
     if(c==="b")v.b=+x?(v.b||0)+ +x:null;else v[c]=v[c]===+x?null:+x;
     z.innerHTML=corps();
@@ -514,6 +541,7 @@ document.addEventListener("submit",async e=>{
 });
 
 /* ---------- Démarrage ---------- */
+$("#logo").innerHTML=LOGO.replace(/<rect[^>]*>/,"").replace("#2340c4","var(--tapis)").replace("0 0 512 512","50 90 412 336");
 if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 navigator.storage?.persist?.().catch(()=>{});
 {const c=lireLien(location.href)||lire("cpj.cfg",null);if(c)ouvrir(c);else dessiner()}
