@@ -124,7 +124,7 @@ td.tete .ok,td.tete .ko,td.tete small{color:inherit}
    cible : la partie s'arrête quand un joueur atteint ce total ; manches : nombre de manches prévu */
 const JEUX = {
   skull:{nom:"Skull King",emoji:"🏴‍☠️",type:"skull",sens:"haut",manches:10,
-    aide:"Mise réussie : 20 points par pli, plus les bonus. Mise ratée : −10 par pli d'écart et aucun bonus. Mise zéro : ±10 × le numéro de la manche. Bonus : 14 de couleur +10, 14 noir +20, sirène prise par un pirate +20, pirate pris par le Skull King +30, Skull King pris par une sirène +40."},
+    aide:"Mise réussie : 20 points par pli. Mise ratée : −10 par pli d'écart. Mise zéro : ±10 × le numéro de la manche. Règle maison : les bonus comptent toujours, même si la mise est ratée. Bonus : 14 de couleur +10, 14 noir +20, sirène prise par un pirate +20, pirate pris par le Skull King +30, Skull King pris par une sirène +40."},
   flip7:{nom:"Flip 7",emoji:"7️⃣",type:"manches",sens:"haut",cible:200,
     aide:"Additionne tes cartes numéro, double si tu as le ×2, ajoute tes cartes bonus, puis +15 si tu as 7 numéros différents. Si tu as sauté : 0."},
   rami:{nom:"Rami",emoji:"🃏",type:"manches",sens:"bas",cible:500,
@@ -237,8 +237,9 @@ const rempli=(p,c)=>p.jeu.type==="skull"?c.m!=null&&c.p!=null:c.s!=null;
 function points(p,n,c){
   if(!rempli(p,c))return null;
   if(p.jeu.type!=="skull")return c.s;
-  if(c.m!==c.p)return c.m===0?-10*n:-10*Math.abs(c.m-c.p);
-  return (c.m===0?10*n:20*c.m)+(c.b||0);
+  // Règle maison : les bonus comptent même si la mise est ratée (règle officielle : seulement si elle est réussie).
+  const mise=c.m!==c.p?(c.m===0?-10*n:-10*Math.abs(c.m-c.p)):c.m===0?10*n:20*c.m;
+  return mise+(c.b||0);
 }
 // Skull King : "m" tant qu'il manque une mise, puis "p" pour les plis.
 const etape=(p,n)=>ordre(p).every(j=>cellule(p,n,j).m!=null)?"p":"m";
@@ -319,7 +320,7 @@ function vPartie(k,p){
   <tbody><tr class="total"><th scope="row"><span>Total</span></th>${js.map(j=>`<td class="${b.tete.includes(j)?"tete":""}">${signe(b.total[j])}</td>`).join("")}</tr>
   ${lignes.map(([n,t])=>`<tr><th scope="row"><button class="edit" data-a="manche" data-n="${n}" aria-label="Modifier ${h(t)}">${h(t)}</button></th>${js.map(j=>`<td>${cel(n,j)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
   <p class="doux">${h(regle(g))}. ${d&&g.type!=="cats"?"Touche une manche pour la corriger.":""}</p>
-  ${g.aide?`<details><summary>Rappel des points</summary><p>${h(g.aide)}</p></details>`:""}
+  ${(JEUX[g.id]||g).aide?`<details><summary>Rappel des points</summary><p>${h((JEUX[g.id]||g).aide)}</p></details>`:""}
   <div class="rangee">
     <button class="btn" data-a="joueursPartie">Changer les joueurs</button>
     ${b.fini?`<button class="btn" data-a="rejouer">Rejouer</button>`:""}
@@ -420,10 +421,10 @@ function fManche(k,n,phase){
     `<p>Combien de plis chacun annonce-t-il ? <span class="doux">Total : ${somme("m")} pour ${n} ${n>1?"plis":"pli"}.</span></p>`+js.map(j=>`<div class="sk"><b>${h(nomJ(j))}</b>${nb(j,"m")}</div>`).join(""):
     `<p>Combien de plis chacun a-t-il gagnés ? <span class="doux">Notés : ${somme("p")} sur ${n}.</span></p>`+js.map(j=>{
       const v=val[j], x=points(p,n,v);
-      return `<div class="sk"><b>${h(nomJ(j))}</b> <span class="doux">mise ${v.m}</span>${x!=null?` <b class="${x<0?"ko":"ok"}">${x<0?"Raté":"Réussi"}, ${signe(x)} points</b>`:""}${nb(j,"p")}
-      ${v.m===v.p?`<div class="doux">Bonus : ${v.b||0}</div><div class="choix">${[10,20,30,40].map(b=>`<button type="button" class="puce" data-j="${h(j)}" data-k="b" data-x="${b}">+${b}</button>`).join("")}<button type="button" class="puce" data-j="${h(j)}" data-k="b" data-x="0">Effacer</button></div>`:""}</div>`}).join("")+
+      return `<div class="sk"><b>${h(nomJ(j))}</b> <span class="doux">mise ${v.m}</span>${x!=null?` <b class="${v.m!==v.p?"ko":"ok"}">${v.m!==v.p?"Raté":"Réussi"}, ${signe(x)} points</b>`:""}${nb(j,"p")}
+      ${v.p!=null?`<div class="doux">Bonus : ${v.b||0}</div><div class="choix">${[10,20,30,40].map(b=>`<button type="button" class="puce" data-j="${h(j)}" data-k="b" data-x="${b}">+${b}</button>`).join("")}<button type="button" class="puce" data-j="${h(j)}" data-k="b" data-x="0">Effacer</button></div>`:""}</div>`}).join("")+
     `<button type="button" class="mini" data-mises style="padding-left:0">Corriger les mises</button>`;
-  const garderTout=()=>{for(const j of js)if(val[j].m!==val[j].p)val[j].b=null;enregistrer()};
+  const garderTout=()=>{for(const j of js)if(val[j].p==null)val[j].b=null;enregistrer()};
   fenetre(`<h2>${h(titre)} sur ${g.manches}</h2>${etapes(e)}<div id="sk"></div>${pied(e==="m"?"Valider":"Enregistrer")}`,()=>{
     garderTout();
     // Mises corrigées après coup : retour aux plis déjà notés.
